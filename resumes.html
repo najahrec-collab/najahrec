@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3.5" />
-  <link rel="stylesheet" href="resumes.css?v=3.5" />
+  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <link rel="stylesheet" href="resumes.css?v=4.0" />
   <!-- Anti-flicker language check -->
   <script>
     (function(){
@@ -237,9 +237,18 @@
             </select>
           </div>
           <div class="filter-group">
+            <label class="filter-label" for="religionFilter">الديانة</label>
+            <select id="religionFilter" class="form-select">
+              <option value="">كل الديانات</option>
+              <option value="muslim">مسلم / مسلمة ☪️</option>
+              <option value="christian">مسيحي / مسيحية ✝️</option>
+            </select>
+          </div>
+          <div class="filter-group">
             <label class="filter-label" for="sortSelector">ترتيب حسب</label>
             <select id="sortSelector" class="form-select">
-              <option value="">الافتراضي</option>
+              <option value="">الافتراضي (الأحدث أولاً)</option>
+              <option value="salary-asc">الراتب: من الأقل للأعلى</option>
               <option value="age-asc">العمر: من الأصغر للأكبر</option>
               <option value="age-desc">العمر: من الأكبر للأصغر</option>
               <option value="exp-desc">الخبرة: الأكثر خبرة</option>
@@ -883,7 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 </script>
-  <script src="resumes.js?v=3.5"></script>
-  <script src="i18n.js?v=3.5"></script>
+  <script src="resumes.js?v=4.0"></script>
+  <script src="i18n.js?v=4.0"></script>
 </body>
 </html>

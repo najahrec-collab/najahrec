@@ -1129,11 +1129,14 @@
             </button>
           </div>
           <div class="cv-secondary-tools">
+            <button type="button" class="btn-cv-tool ${favoriteList.includes(cv.id) ? 'active-fav' : ''}" onclick="window.toggleFavoriteCv('${cv.id}')">
+              ${favoriteList.includes(cv.id) ? '❤️ مفضلة' : '🤍 حفظ'}
+            </button>
             <button type="button" class="btn-cv-tool ${compareList.includes(cv.id) ? 'active-compare' : ''}" onclick="window.toggleCompareCv('${cv.id}')">
-              ⚖️ ${compareList.includes(cv.id) ? (isEn ? 'Selected' : 'مضافة للمقارنة ✓') : (isEn ? 'Compare' : 'مقارنة السيرة')}
+              ⚖️ ${compareList.includes(cv.id) ? (isEn ? 'Selected' : 'مقارنة ✓') : (isEn ? 'Compare' : 'مقارنة')}
             </button>
             <button type="button" class="btn-cv-tool" onclick="window.shareCvProfile('${cv.id}')">
-              📤 ${isEn ? 'Share CV' : 'مشاركة'}
+              📤 ${isEn ? 'Share' : 'مشاركة'}
             </button>
           </div>
         </div>
@@ -1141,7 +1144,40 @@
     `;
   }
 
-  // ================= نظام مقارنة السير الذاتية والمشاركة والطباعة =================
+  // ================= نظام المفضلة ومقارنة السير الذاتية والمشاركة والطباعة =================
+  const FAV_STORAGE_KEY = "alnajah_fav_cvs";
+  let favoriteList = [];
+  let showOnlyFavorites = false;
+  try {
+    const rawFav = localStorage.getItem(FAV_STORAGE_KEY);
+    if (rawFav) favoriteList = JSON.parse(rawFav) || [];
+  } catch (e) {}
+
+  window.toggleFavoriteCv = function (cvId) {
+    const idx = favoriteList.indexOf(cvId);
+    if (idx !== -1) {
+      favoriteList.splice(idx, 1);
+    } else {
+      favoriteList.push(cvId);
+    }
+    try {
+      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favoriteList));
+    } catch (e) {}
+    if (showOnlyFavorites && favoriteList.length === 0) {
+      showOnlyFavorites = false;
+    }
+    applyFilters();
+  };
+
+  window.toggleFavoritesFilter = function () {
+    if (!showOnlyFavorites && favoriteList.length === 0) {
+      alert("قائمة المفضلة فارغة حالياً. اضغط على زر (🤍 حفظ) أسفل أي سيرة ذاتية لإضافتها إلى مفضلتك.");
+      return;
+    }
+    showOnlyFavorites = !showOnlyFavorites;
+    applyFilters();
+  };
+
   let compareList = [];
 
   function updateCompareBar() {
@@ -1394,15 +1430,19 @@
     const nationalityFilter = document.getElementById("nationalityFilter");
     const jobFilter = document.getElementById("jobFilter");
     const experienceFilter = document.getElementById("experienceFilter");
+    const religionFilter = document.getElementById("religionFilter");
     const sortSelector = document.getElementById("sortSelector");
 
     const search = (searchInput ? searchInput.value : "").trim().toLowerCase();
     const nat = selectedNationality === "all" ? "" : selectedNationality;
     const job = jobFilter ? jobFilter.value : "";
     const exp = experienceFilter ? experienceFilter.value : "";
+    const rel = religionFilter ? religionFilter.value : "";
     const sort = sortSelector ? sortSelector.value : "";
 
     filteredResumes = allResumes.filter((cv) => {
+      if (showOnlyFavorites && !favoriteList.includes(cv.id)) return false;
+
       // تصفية الجنسية المحددة أولاً
       if (nat && cv.nationality !== nat) return false;
 
@@ -1416,6 +1456,13 @@
         if (exp === "experienced" && years === 0) return false;
       }
 
+      // تصفية الديانة
+      if (rel) {
+        const rText = (cv.religion || "").toLowerCase();
+        if (rel === "muslim" && !rText.includes("مسلم") && !rText.includes("islam")) return false;
+        if (rel === "christian" && !rText.includes("مسيح") && !rText.includes("christian")) return false;
+      }
+
       // بحث نصي
       if (search) {
         const fullContent = `${cv.fullname} ${cv.skills} ${cv.religion} ${cv.languages} ${cv.id} ${cv.prevExp}`.toLowerCase();
@@ -1426,7 +1473,9 @@
     });
 
     // الترتيب
-    if (sort === "age-asc") {
+    if (sort === "salary-asc") {
+      filteredResumes.sort((a, b) => Number(a.salary) - Number(b.salary));
+    } else if (sort === "age-asc") {
       filteredResumes.sort((a, b) => a.age - b.age);
     } else if (sort === "age-desc") {
       filteredResumes.sort((a, b) => b.age - a.age);
@@ -1444,7 +1493,7 @@
     }
 
     if (statsBar) {
-      const isFiltered = search || job || exp || sort || (selectedNationality && selectedNationality !== "all");
+      const isFiltered = search || job || exp || rel || sort || showOnlyFavorites || (selectedNationality && selectedNationality !== "all");
       const currentNatName =
         selectedNationality === "all"
           ? "جميع الجنسيات"
@@ -1453,9 +1502,12 @@
             "الجنسية المحددة";
 
       statsBar.innerHTML = `
-        <div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
           <span>السير الذاتية المعروضة (${currentNatName}): </span>
           <span class="resumes-count-badge">${filteredResumes.length} سيرة</span>
+          <button type="button" class="btn-fav-filter ${showOnlyFavorites ? 'active' : ''}" onclick="window.toggleFavoritesFilter()">
+            ❤️ المفضلة (${favoriteList.length})
+          </button>
         </div>
         ${
           isFiltered
@@ -1470,7 +1522,9 @@
           if (searchInput) searchInput.value = "";
           if (jobFilter) jobFilter.value = "";
           if (experienceFilter) experienceFilter.value = "";
+          if (religionFilter) religionFilter.value = "";
           if (sortSelector) sortSelector.value = "";
+          showOnlyFavorites = false;
           window.resetNationalityChoice();
         });
       }
@@ -1518,6 +1572,7 @@
     const nationalityFilter = document.getElementById("nationalityFilter");
     const jobFilter = document.getElementById("jobFilter");
     const experienceFilter = document.getElementById("experienceFilter");
+    const religionFilter = document.getElementById("religionFilter");
     const sortSelector = document.getElementById("sortSelector");
 
     if (searchInput && !searchInput.dataset.bound) {
@@ -1542,6 +1597,10 @@
     if (experienceFilter && !experienceFilter.dataset.bound) {
       experienceFilter.addEventListener("change", applyFilters);
       experienceFilter.dataset.bound = "true";
+    }
+    if (religionFilter && !religionFilter.dataset.bound) {
+      religionFilter.addEventListener("change", applyFilters);
+      religionFilter.dataset.bound = "true";
     }
     if (sortSelector && !sortSelector.dataset.bound) {
       sortSelector.addEventListener("change", applyFilters);

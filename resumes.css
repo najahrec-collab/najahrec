@@ -13,8 +13,8 @@
   margin-bottom: 35px;
   box-shadow: 0 10px 25px -5px rgba(7, 24, 48, 0.08);
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 14px;
   align-items: flex-end;
   position: relative;
   z-index: 20;
@@ -804,6 +804,34 @@
   background: #0b2545;
   border-color: var(--gold-color);
   color: #ffffff;
+}
+
+.btn-cv-tool.active-fav {
+  background: #fef2f2;
+  border-color: #f87171;
+  color: #dc2626;
+}
+
+.btn-fav-filter {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  color: #0b2545;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-fav-filter.active {
+  background: #fef2f2;
+  border-color: #ef4444;
+  color: #dc2626;
 }
 
 .cv-compare-bar {

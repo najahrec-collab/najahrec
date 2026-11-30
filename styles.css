@@ -3411,4 +3411,93 @@ html[dir="ltr"] .input-unit-badge {
   background: #ffffff;
 }
 
+/* ==========================================================================
+   المساعد الذكي العائم ومركز الطلب السريع (Quick Concierge Widget)
+   ========================================================================== */
+.quick-concierge-btn {
+  position: fixed;
+  bottom: 5.5rem;
+  left: 1.25rem;
+  z-index: 65;
+  background: linear-gradient(135deg, #071830, #0b2545);
+  color: #ffffff;
+  border: 2px solid var(--gold-500, #c9a227);
+  border-radius: 999px;
+  padding: 0.6rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(7, 24, 48, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.quick-concierge-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(201, 162, 39, 0.35);
+}
+
+.quick-concierge-panel {
+  position: fixed;
+  bottom: 8.5rem;
+  left: 1.25rem;
+  z-index: 66;
+  width: 310px;
+  max-width: calc(100vw - 2.5rem);
+  background: #ffffff;
+  border: 2px solid var(--gold-500, #c9a227);
+  border-radius: 1.25rem;
+  box-shadow: 0 24px 48px rgba(7, 24, 48, 0.32);
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  text-align: right;
+}
+
+.quick-concierge-panel.open {
+  display: flex;
+}
+
+.qc-header {
+  background: linear-gradient(135deg, #071830, #0b2545);
+  color: #ffffff;
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--gold-500, #c9a227);
+}
+
+.qc-links {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qc-link-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  color: #0b2545;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 800;
+  transition: all 0.2s ease;
+}
+
+.qc-link-item:hover {
+  background: #fefce8;
+  border-color: var(--gold-500, #c9a227);
+  transform: translateX(-3px);
+}
+
+
 

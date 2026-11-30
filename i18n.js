@@ -556,8 +556,8 @@
 
     // مسميات الفلاتر
     const filterLabels = document.querySelectorAll("#cvFiltersBar .filter-label");
-    const fEn = ["Search by Name or Skills", "Nationality", "Profession", "Experience", "Sort By"];
-    const fAr = ["البحث بالاسم والمهارات", "الجنسية", "المهنة", "الخبرة", "ترتيب حسب"];
+    const fEn = ["Search by Name or Skills", "Nationality", "Profession", "Experience", "Religion", "Sort By"];
+    const fAr = ["البحث بالاسم والمهارات", "الجنسية", "المهنة", "الخبرة", "الديانة", "ترتيب حسب"];
     filterLabels.forEach((l, i) => {
       if (fEn[i]) l.textContent = isEn ? fEn[i] : fAr[i];
     });
@@ -613,14 +613,81 @@
     return currentLanguage;
   };
 
+  // حقن مركز الطلب السريع وخدمة العملاء العائم في صفحات الموقع العامة
+  function injectQuickConcierge() {
+    if (window.location.pathname.toLowerCase().includes("admin.html")) return;
+    if (document.getElementById("quickConciergeBtn")) return;
+
+    const btn = document.createElement("button");
+    btn.id = "quickConciergeBtn";
+    btn.type = "button";
+    btn.className = "quick-concierge-btn";
+    btn.innerHTML = `<span>⚡</span> <span>مساعد الاستقدام السريع</span>`;
+
+    const panel = document.createElement("div");
+    panel.id = "quickConciergePanel";
+    panel.className = "quick-concierge-panel";
+    panel.innerHTML = `
+      <div class="qc-header">
+        <div>
+          <strong style="font-size: 0.95rem; display: block;">⚡ مركز الخدمة السريعة</strong>
+          <span style="font-size: 0.75rem; color: #cbd5e1;">مكتب النجاح للاستقدام — ترخيص 3801328</span>
+        </div>
+        <button type="button" id="qcCloseBtn" style="background: none; border: none; color: #fff; font-size: 1.3rem; cursor: pointer;">&times;</button>
+      </div>
+      <div class="qc-links">
+        <a href="resumes.html" class="qc-link-item">
+          <span>📋</span>
+          <span>تصفح السير الذاتية الجاهزة (+30 سيرة)</span>
+        </a>
+        <a href="index.html#smart-advisor-section" class="qc-link-item">
+          <span>🤖</span>
+          <span>مستشار الاستقدام الذكي لأسرتك</span>
+        </a>
+        <a href="index.html#calculator-section" class="qc-link-item">
+          <span>🧮</span>
+          <span>حاسبة تكلفة الاستقدام الفورية</span>
+        </a>
+        <a href="https://wa.me/966555021298?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%AD%D8%AC%D8%B2%20%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%82%D8%AF%20%D8%B9%D8%A8%D8%B1%20%D9%85%D8%B3%D8%A7%D9%86%D8%AF." target="_blank" rel="noopener noreferrer" class="qc-link-item">
+          <span>📱</span>
+          <span>قسم المبيعات وحجز السير (واتساب)</span>
+        </a>
+        <a href="https://wa.me/966538632332?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%20%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%A3%D8%B4%D9%8A%D8%B1%D8%A9%20%D9%88%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%82%D8%AF%D8%A7%D9%85." target="_blank" rel="noopener noreferrer" class="qc-link-item">
+          <span>📑</span>
+          <span>قسم التأشيرات والمتابعة (واتساب)</span>
+        </a>
+        <a href="tel:0555021298" class="qc-link-item">
+          <span>📞</span>
+          <span>اتصال هاتفي مباشر (0555021298)</span>
+        </a>
+      </div>
+    `;
+
+    document.body.appendChild(btn);
+    document.body.appendChild(panel);
+
+    btn.addEventListener("click", () => {
+      panel.classList.toggle("open");
+    });
+
+    const closeBtn = document.getElementById("qcCloseBtn");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        panel.classList.remove("open");
+      });
+    }
+  }
+
   // تهيئة النظام عند اكتمال تحميل DOM
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       injectSwitcherButtons();
+      injectQuickConcierge();
       applyLanguage(currentLanguage);
     });
   } else {
     injectSwitcherButtons();
+    injectQuickConcierge();
     applyLanguage(currentLanguage);
   }
 })();
