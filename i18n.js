@@ -269,37 +269,13 @@
     });
   }
 
-  // حقن زر تبديل اللغة تلقائياً في شريط التنقل وقائمة الجوال إن لم يكن موجوداً
+  // حقن زر تبديل اللغة تلقائياً في الشريط العلوي وقائمة الجوال بدون تكرار في الهيدر
   function injectSwitcherButtons() {
-    // 1. في شريط التنقل بالهيدر
-    const navActions = document.querySelector(".nav-actions");
-    if (navActions && !document.getElementById("navLangBtn")) {
-      const btn = document.createElement("button");
-      btn.id = "navLangBtn";
-      btn.type = "button";
-      btn.className = "lang-switch-btn";
-      btn.onclick = window.toggleLanguage;
-      // يوضع قبل زر فتح قائمة الجوال
-      const menuBtn = document.getElementById("menuOpen");
-      if (menuBtn) {
-        navActions.insertBefore(btn, menuBtn);
-      } else {
-        navActions.appendChild(btn);
-      }
-    }
+    // إزالة أي زر مكرر قديم في شريط التنقل الأبيض لمنع تزاحم الروابط
+    const oldNavBtn = document.getElementById("navLangBtn");
+    if (oldNavBtn) oldNavBtn.remove();
 
-    // 2. في ترويسة قائمة الجوال
-    const mobileHeader = document.querySelector(".mm-header");
-    if (mobileHeader && !document.getElementById("mobileLangBtn")) {
-      const btn = document.createElement("button");
-      btn.id = "mobileLangBtn";
-      btn.type = "button";
-      btn.className = "lang-switch-btn mm-lang-btn";
-      btn.onclick = window.toggleLanguage;
-      mobileHeader.appendChild(btn);
-    }
-
-    // 3. في الشريط العلوي (Topbar)
+    // 1. في الشريط العلوي الكحلي (Topbar)
     const topbarInner = document.querySelector(".topbar-inner");
     if (topbarInner && !document.getElementById("topbarLangBtn")) {
       const wrap = document.createElement("div");
@@ -311,6 +287,17 @@
       btn.onclick = window.toggleLanguage;
       wrap.appendChild(btn);
       topbarInner.appendChild(wrap);
+    }
+
+    // 2. في ترويسة قائمة الجوال الجانبية
+    const mobileHeader = document.querySelector(".mm-head, .mm-header");
+    if (mobileHeader && !document.getElementById("mobileLangBtn")) {
+      const btn = document.createElement("button");
+      btn.id = "mobileLangBtn";
+      btn.type = "button";
+      btn.className = "lang-switch-btn mm-lang-btn";
+      btn.onclick = window.toggleLanguage;
+      mobileHeader.appendChild(btn);
     }
 
     updateSwitcherButtons();
